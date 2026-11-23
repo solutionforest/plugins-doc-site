@@ -254,6 +254,14 @@ function resolveRepoImagePath(imagePath: string, docsPath: string, repoFileDir: 
     return { repoImagePath: resolved, retarget: true };
   }
 
+  // README at the repo root already uses paths like "docs/images/banner.png".
+  // Prepending docs_path again would serve /docs/docs/images/banner.png.
+  const normalizedImage = imagePath.replace(/\\/g, '/').replace(/^\.\//, '');
+  const normalizedDocs = docsPath.replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (normalizedDocs && (normalizedImage === normalizedDocs || normalizedImage.startsWith(`${normalizedDocs}/`))) {
+    return { repoImagePath: normalizedImage, retarget: true };
+  }
+
   return {
     repoImagePath: join(docsPath, imagePath).replace(/\\/g, '/'),
     retarget: true,
@@ -426,6 +434,12 @@ function cleanupContent(source: string): string {
   parsedSource = parsedSource.replace(
     /(\*\*[^*]+\*\*):\s+(array&lt;[^&]+&gt;|int|string|bool|float|double|object|array)(\s)/g,
     '$1: `$2`$3',
+  );
+
+  // Bare {identifier} is an MDX expression (for example a route placeholder {id}).
+  parsedSource = parsedSource.replace(
+    /\{([A-Za-z_][A-Za-z0-9_]*)\}/g,
+    '\\{$1\\}',
   );
 
   // Replace "{{xxx}}" -> "\{\{xxx\}\}" (Blade/template syntax that breaks MDX).

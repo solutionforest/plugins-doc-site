@@ -396,7 +396,34 @@ export const config: Config = {
       repo: 'solutionforest/filament-drilldown-nav',
       latestVersion: '0.x',
       versions: [
-        { version: '0.x', github_branch: 'main', limited_files: [{ name: 'README.md', title: 'Overview', slug: 'overview' }] },
+        { 
+          version: '0.x', 
+          github_branch: 'main', 
+          docs_path: 'docs',
+          assets: [
+            { from: 'docs/images', to: 'images' },
+            { from: 'docs/media', to: 'media' },
+            { from: 'docs/screenshots', to: 'screenshots' },
+          ],
+          limited_files: [
+            { name: 'README.md', title: 'Overview', slug: 'overview' },
+            { name: 'docs/usage.md', title: 'Usage guide', slug: 'usage' },
+            { name: 'docs/modern-navigation.md', title: 'Modern navigation', slug: 'modern-navigation' },
+            { name: 'docs/large-menus.md', title: 'Large menus', slug: 'large-menus' },
+            { name: 'docs/render-hooks.md', title: 'Render hooks', slug: 'render-hooks' },
+            { name: 'docs/multi-panel-octane-i18n.md', title: 'Panels, workers, tenants and languages', slug: 'multi-panel-octane-i18n' },
+            { name: 'docs/demo.md', title: 'The demo app', slug: 'demo' },
+            { name: 'docs/api-reference.md', title: 'API reference', slug: 'api-reference' },
+            { name: 'docs/api-stability.md', title: 'API stability', slug: 'api-stability' },
+            { name: 'docs/support.md', title: 'Support matrix', slug: 'support' },
+            { name: 'docs/upgrading.md', title: 'Upgrading', slug: 'upgrading' },
+            { name: 'docs/vs-filament-native.md', title: 'This plugin or Filament\'s navigation?', slug: 'vs-filament-native' },
+            { name: 'docs/how-it-works.md', title: 'How it Works', slug: 'how-it-works' },
+            { name: 'docs/faq.md', title: 'FAQ', slug: 'faq' },
+            { name: 'docs/compatibility.md', title: 'Works with other plugins', slug: 'compatibility' },
+            { name: 'docs/testing-and-quality.md', title: 'Testing and Quality', slug: 'testing-and-quality' },
+          ] 
+        },
       ],
     },
     {

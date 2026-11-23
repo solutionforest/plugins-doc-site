@@ -1,6 +1,21 @@
 {
   "title": "0.x",
   "pages": [
-    "overview"
+    "overview",
+    "usage",
+    "modern-navigation",
+    "large-menus",
+    "render-hooks",
+    "multi-panel-octane-i18n",
+    "demo",
+    "api-reference",
+    "api-stability",
+    "support",
+    "upgrading",
+    "vs-filament-native",
+    "how-it-works",
+    "faq",
+    "compatibility",
+    "testing-and-quality"
   ]
 }
