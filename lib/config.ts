@@ -531,6 +531,27 @@ export const config: Config = {
   ],
   openSourceApps: [
     {
+      id: 'ephemeral-action-runner',
+      title: 'Ephemeral Action Runner',
+      description: 'Ephemeral Action Runner - Warm, disposable GitHub Actions runners with Docker Sandboxes microVM isolation across Linux, macOS, and Windows hosts. Designed for teams that want to use their own compute for CI without running GitHub Actions jobs directly on the host.',
+      link: 'https://github.com/solutionforest/ephemeral-action-runner',
+      badge: { text: 'Self hosted runners', color: 'emerald' },
+    },
+    {
+      id: 'flow-explainer',
+      title: 'Flow Explainer',
+      description: 'Flow Explainer - Paste a GitHub markdown diagram, get an animated step-by-step walkthrough you can send to a client.',
+      link: 'https://flow-explainer.laravel.cloud',
+      badge: { text: 'Flow chart', color: 'teal' },
+    },
+    {
+      id: 'android-health-connect',
+      title: 'Android Health Connect',
+      description: 'React Native library for Android Health Connect (API 29+) — TurboModules, Expo plugin, permissions & health records',
+      link: 'https://solutionforest.github.io/AndroidHealthConnect',
+      badge: { text: 'Healthcare', color: 'pink' },
+    },
+    {
       id: 'forgedesk',
       title: 'ForgeDesk',
       description: 'Zero-config developer tools. One click to install. One click to run.',
