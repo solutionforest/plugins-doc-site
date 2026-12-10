@@ -507,13 +507,14 @@ export const config: Config = {
       link: 'https://banyan-demo-production-7ykqwk.laravel.cloud/admin/login',
       badge: { text: 'CMS', color: 'teal' },
     },
-    {
-      id: 'inspirecms',
-      title: 'InspireCMS',
-      description: 'A full-featured Laravel CMS with everything you need out of the box. Build smarter, ship faster with our complete content management solution.',
-      link: 'https://inspirecms.net',
-      badge: { text: 'CMS', color: 'emerald' },
-    },
+    // archive
+    // {
+    //   id: 'inspirecms',
+    //   title: 'InspireCMS',
+    //   description: 'A full-featured Laravel CMS with everything you need out of the box. Build smarter, ship faster with our complete content management solution.',
+    //   link: 'https://inspirecms.net',
+    //   badge: { text: 'CMS', color: 'emerald' },
+    // },
     {
       id: 'filaletter-product',
       title: 'Filaletter',
