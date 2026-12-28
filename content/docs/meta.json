@@ -16,11 +16,11 @@
     "filament-drilldown-nav",
     "ai-kit-filament",
     "filament-email-2fa",
-    "filament-field-group",
-    "filament-access-management",
     "filament-flow-builder",
     "filament-collaboration",
     "filament-import-wizard",
+    "filament-field-group",
+    "filament-access-management",
     "filament-scaffold"
   ]
 }
