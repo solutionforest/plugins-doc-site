@@ -449,6 +449,61 @@ export const config: Config = {
       ],
     },
     {
+      id: 'filament-flow-builder',
+      title: 'Filament Flow Builder',
+      description: 'Card-based approval and workflow builder for Filament v5: define step types and conditions in PHP, let users design approval flows in the panel.',
+      repo: 'solutionforest/filament-flow-builder',
+      latestVersion: '0.x',
+      versions: [
+        {
+          version: '0.x',
+          github_branch: 'main',
+          assets: [
+            { from: 'docs/images', to: 'images' },
+            { from: 'site/assets', to: 'assets' },
+          ],
+          limited_files: [{ name: 'README.md', title: 'Overview', slug: 'overview' }],
+        },
+      ],
+    },
+    {
+      id: 'filament-collaboration',
+      title: 'Filament Collaboration',
+      description: 'Google Docs-style collaborative editing for Filament 5: live fields, presence, carets, comments and version history.',
+      repo: 'solutionforest/filament-collaboration',
+      latestVersion: '0.x',
+      versions: [
+        {
+          version: '0.x',
+          github_branch: 'main',
+          assets: [
+            { from: 'docs/media', to: 'media' },
+            { from: 'website/public/covers', to: 'covers' },
+          ],
+          limited_files: [{ name: 'README.md', title: 'Overview', slug: 'overview' }],
+        },
+      ],
+    },
+    {
+      id: 'filament-import-wizard',
+      title: 'Filament Import Wizard',
+      description: 'Import and export CSV and Excel in Filament v5: upload, map, review, and import, with live preview, row-by-row validation, huge files, round-trip export, audit and approval, and a headless API.',
+      repo: 'solutionforest/filament-import-wizard',
+      latestVersion: '0.x',
+      versions: [
+        {
+          version: '0.x',
+          github_branch: 'main',
+          assets: [
+            { from: 'docs/images', to: 'images' },
+            { from: 'docs/video', to: 'video' },
+            { from: 'art', to: 'art' },
+          ],
+          limited_files: [{ name: 'README.md', title: 'Overview', slug: 'overview' }],
+        },
+      ],
+    },
+    {
       id: 'filament-field-group',
       title: 'Filament Field Group',
       description: 'Group related fields together in your Filament forms with collapsible sections and organized layouts.',
@@ -499,13 +554,6 @@ export const config: Config = {
       description: 'Vxero - Deploy Without DevOps Complexity',
       link: 'https://vxero.com',
       badge: { text: 'Cloud Deploy', color: 'blue' },
-    },
-    {
-      id: 'banyan',
-      title: 'Banyan',
-      description: 'BanyanCMS is a security-first, open-source content platform for structured content, versioning, and auditable workflows.',
-      link: 'https://banyan-demo-production-7ykqwk.laravel.cloud/admin/login',
-      badge: { text: 'CMS', color: 'teal' },
     },
     {
       id: 'inspirecms',

@@ -33,6 +33,21 @@
   }
 }
 
+/* Badge images that are not wrapped in a link still get prose margins,
+   which drops them below the linked badges on the same line. */
+.prose img[src*="img.shields.io"],
+.prose img[src*="badge.svg"],
+/* A logo inside the overview heading is a block image by default, so it
+   stacks above the title and keeps the large prose image margins. */
+.prose h1 img,
+.prose h2 img {
+  margin-top: 0;
+  margin-bottom: 0;
+  display: inline-block;
+  vertical-align: middle;
+  max-height: 20px;
+}
+
 .filament-drilldown-nav
   img[alt="Filament Drilldown Nav: one sidebar, one level at a time, a menu for every record"] {
   width: 100%;
@@ -45,4 +60,12 @@
   flex-wrap: wrap;
   gap: 0.25rem;
   margin: 0px;
+}
+
+/* The overview heading logo is copied into the "On this page" list.
+   Keep it in the heading, but not in that subnav. */
+#nd-toc a img,
+[data-toc-popover] img,
+[data-toc-popover-content] img {
+  display: none;
 }

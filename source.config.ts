@@ -34,9 +34,19 @@ function rehypeDocImage() {
     process.env.NEXT_PUBLIC_BASE_PATH ||
     (process.env.NODE_ENV === 'production' ? '/plugins-doc-site' : '');
 
-  function walk(node: any) {
+  function walk(node: any, insideHeading = false) {
+    const isHeading =
+      node.type === 'heading' ||
+      (typeof node.tagName === 'string' && /^h[1-6]$/.test(node.tagName)) ||
+      ((node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') &&
+        typeof node.name === 'string' &&
+        /^h[1-6]$/.test(node.name));
+
     // MDX JSX nodes: mdxJsxFlowElement / mdxJsxTextElement
+    // Leave images inside headings as plain <img>. The llms text route evaluates
+    // heading content without the MDX components map, so <DocImage> is undefined there.
     if (
+      !insideHeading &&
       (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') &&
       node.name === 'img' &&
       Array.isArray(node.attributes)
@@ -45,6 +55,27 @@ function rehypeDocImage() {
       node.name = 'DocImage';
 
       // Prepend basePath to local src paths
+      for (const attr of node.attributes) {
+        if (
+          attr.type === 'mdxJsxAttribute' &&
+          attr.name === 'src' &&
+          typeof attr.value === 'string'
+        ) {
+          const src: string = attr.value;
+          if (basePath && src.startsWith('/') && !src.startsWith('//') && !src.startsWith(basePath)) {
+            attr.value = basePath + src;
+          }
+        }
+      }
+    }
+
+    // Heading images stay plain <img>, but local paths still need the base path.
+    if (
+      insideHeading &&
+      (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') &&
+      node.name === 'img' &&
+      Array.isArray(node.attributes)
+    ) {
       for (const attr of node.attributes) {
         if (
           attr.type === 'mdxJsxAttribute' &&
@@ -72,7 +103,7 @@ function rehypeDocImage() {
     }
 
     if (Array.isArray(node.children)) {
-      for (const child of node.children) walk(child);
+      for (const child of node.children) walk(child, insideHeading || isHeading);
     }
   }
 

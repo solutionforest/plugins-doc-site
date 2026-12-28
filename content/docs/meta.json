@@ -18,7 +18,9 @@
     "filament-email-2fa",
     "filament-field-group",
     "filament-access-management",
-    "filament-scaffold",
-    "filament-flow-builder"
+    "filament-flow-builder",
+    "filament-collaboration",
+    "filament-import-wizard",
+    "filament-scaffold"
   ]
 }

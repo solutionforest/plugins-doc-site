@@ -14,6 +14,23 @@ import { CodeBlock, Pre } from "fumadocs-ui/components/codeblock";
 import type { MDXComponents } from "mdx/types";
 import { cn } from "./lib/utils";
 
+
+function imageSrcPath(src: string) {
+  return src.split(/[?#]/)[0];
+}
+
+function isBadgeImage(src: string) {
+  return (
+    src.startsWith('data:') ||
+    src.includes('img.shields.io') ||
+    imageSrcPath(src).endsWith('.svg')
+  );
+}
+
+function isPercentSize(value: unknown) {
+  return typeof value === 'string' && value.trim().endsWith('%');
+}
+
 const githubCalloutRegex =
   /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$/s;
 
@@ -147,12 +164,24 @@ const mdxComponents = {
 
     if (
       !src ||
-      (typeof src === 'string' && (
-        src.endsWith('.svg') ||
-        src.startsWith('data:') ||
-        src.includes('img.shields.io')
-      ))
+      (typeof src === 'string' && isBadgeImage(src)) ||
+      isPercentSize(props.width) ||
+      isPercentSize(props.height)
     ) {
+      if (isPercentSize(props.width) || isPercentSize(props.height)) {
+        return (
+          <img
+            {...props}
+            src={src}
+            style={{
+              ...(props.style || {}),
+              width: isPercentSize(props.width) ? props.width : props.style?.width,
+              height: isPercentSize(props.height) ? props.height : 'auto',
+              maxWidth: '100%',
+            }}
+          />
+        );
+      }
       return <img {...props} src={src} />;
     }
 
@@ -183,12 +212,24 @@ const mdxComponents = {
     
     if (
        !src ||
-       (typeof src === 'string' && (
-         src.endsWith(".svg") ||
-         src.startsWith("data:") ||
-         src.includes("img.shields.io")
-       ))
+       (typeof src === 'string' && isBadgeImage(src)) ||
+       isPercentSize(props.width) ||
+       isPercentSize(props.height)
      ) {
+      if (isPercentSize(props.width) || isPercentSize(props.height)) {
+        return (
+          <img
+            {...props}
+            src={src}
+            style={{
+              ...(props.style || {}),
+              width: isPercentSize(props.width) ? props.width : props.style?.width,
+              height: isPercentSize(props.height) ? props.height : 'auto',
+              maxWidth: '100%',
+            }}
+          />
+        );
+      }
       if (typeof props.src === 'object') {
           return <img {...props} src={src} />;
       }
